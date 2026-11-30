@@ -5,6 +5,10 @@
 
 Todos los pasos de Google, Bing e IndexNow salen de documentación oficial consultada el 13 de noviembre de 2026, con enlace. Donde la documentación no cubría un paso, lo digo y no lo doy por verificado: las interfaces cambian.
 
+## Actualización del 30 de noviembre de 2026
+
+El estado vigente de la Fase 14 está en `10-avance-fase-14.md`. Este documento es el análisis del 13 de noviembre. El plan del dominio (`docs/ops/etapas-dominio-uvarq.md`) fija que la plataforma ocupe `www.uvarq.com`, así que la decisión de host canónico queda con `www`. Las redirecciones de la web actual siguen sin ejecutarse: el lanzamiento no ha ocurrido y `www.uvarq.com` todavía sirve la web actual.
+
 ## 0. Antes de empezar: dos decisiones que lo condicionan todo
 
 1. **Host canónico.** La web actual vive en `https://www.uvarq.com`. Tú me dijiste que la plataforma queda en `uvarq.com`. Hay que decidir si la dirección oficial es **`uvarq.com` (sin `www`)** o **`www.uvarq.com`**, y redirigir la otra a la elegida con una redirección permanente. Esa decisión fija `NEXT_PUBLIC_SITE_URL` en Railway. Esa variable entra al compilar, así que cambiarla exige un despliegue nuevo, no basta reiniciar (así lo documenta `docs/ops/cloudflare.md`, sección 4). Hasta que se defina, en este documento uso `https://uvarq.com` como ejemplo.

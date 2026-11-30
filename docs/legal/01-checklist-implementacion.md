@@ -3,6 +3,7 @@
 **Fase 7. Textos legales**
 **Fecha:** 13 de noviembre de 2026
 **Código revisado:** rama `master`, commit `11693df`. Solo reporto qué existe y qué falta. La implementación es de Andres y Miguel.
+**Actualizado el 30 de noviembre de 2026** contra el commit `814bd2e`. Los textos legales ahora viven en el código (`src/content/legal/<slug>.<version>.ts`) y siguen sin cargarse.
 
 Convención: **Existe**, **Parcial** o **Falta**.
 
@@ -12,9 +13,9 @@ Convención: **Existe**, **Parcial** o **Falta**.
 | --- | --- |
 | Rutas públicas de los cinco textos | Existe |
 | Texto cargado y publicado | **Falta** |
-| Casillas separadas y sin marcar en el registro | **Parcial** (una sola casilla) |
-| Tabla de consentimientos | **Falta** |
-| Aceptación para quien entra con Google | **Falta** |
+| Casillas separadas y sin marcar en el registro | **Existe** (tres: términos, datos personales y mayoría de edad) |
+| Tabla de consentimientos | **Existe** (`supabase/sql/140_consentimientos.sql`) |
+| Aceptación para quien entra con Google | **Existe** (aviso bajo el botón y registro en `/auth/callback`) |
 | Banner de cookies | **Existe** para la analítica (apagada) |
 | Canal de solicitudes de los titulares | **Parcial** |
 
@@ -40,20 +41,20 @@ Las rutas aparecen en el pie y en el sitemap apenas un texto tiene una versión 
 
 | Casilla | Estado | Evidencia |
 | --- | --- | --- |
-| Aceptación de los términos | **Parcial.** Existe y parte desmarcada. | `RegistroForm.tsx:48,186-190` |
-| Autorización de tratamiento de datos, separada de los términos | **Falta.** Hoy una sola casilla dice «Acepto los Términos y la Política de privacidad». | `RegistroForm.tsx:193-207` |
-| Mayoría de edad | **Falta** | Ninguna referencia a la edad en `src/` |
+| Aceptación de los términos | **Existe.** Casilla `terminos`, sin marcar. | `src/lib/legal/consentimiento.ts:6`, `RegistroForm.tsx` |
+| Autorización de tratamiento de datos, separada de los términos | **Existe.** Casilla `datos-personales`. | Ídem |
+| Mayoría de edad | **Existe.** Casilla `mayoria-de-edad`. | Ídem |
 | Comunicaciones (opcional) | **Falta.** No se envían comunicaciones de mercadeo hoy, así que solo hace falta si se van a enviar. | |
 
 Además, los enlaces de la casilla llevan al centro de soporte (`/soporte?tema=terminos` y `?tema=privacidad`) y no a las rutas legales. Ver H01 en `docs/textos/01-hallazgos.md`.
 
 ### 4. Tabla de consentimientos
 
-**Falta.** No existe ninguna tabla ni columna que guarde usuario, tipo de consentimiento, versión, fecha y hora, IP y origen. La casilla del registro es un estado local del formulario: se pierde al enviar (`RegistroForm.tsx:48,57`). Busqué en `prisma/schema.prisma` y en `supabase/sql/` por «consentimiento», «aceptacion», «acepta_terminos» y «mayor edad» y no hay resultados.
+**Existe** desde el 24 de noviembre de 2026. Guarda una fila por cosa aceptada (`terminos`, `datos-personales` y `mayoria-de-edad`), con la versión vigente del texto y la fecha. La pone el servidor, no el navegador, y se escribe en la misma transacción que crea la cuenta (`supabase/sql/140_consentimientos.sql`). El límite que documenta la propia migración: quien llame a `signUp` directo con la llave pública puede escribir en sus metadatos la versión que quiera.
 
 ### 5. Aceptación para quien entra con Google
 
-**Falta.** El botón de Google inicia sesión directamente (`src/components/auth/GoogleAuthButton.tsx:35-38`, redirige a `/auth/callback`). No hay ningún paso intermedio que muestre los textos ni registre la aceptación de una cuenta nueva creada por Google.
+**Existe.** El aviso va debajo del botón de Google y `/auth/callback` llama a `registrar_consentimientos_google(...)` para la cuenta nueva (`src/app/auth/callback/route.ts`). No lo probé entrando con una cuenta real.
 
 ### 6. Banner de cookies
 
