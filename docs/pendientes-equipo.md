@@ -2,7 +2,44 @@
 
 **Fecha:** 13 de noviembre de 2026
 **Origen:** las tareas de Aleck de la Fase 8 (textos), la Fase 7 (textos legales) y la Fase 14 (SEO y GEO).
-**Regla:** nada de esto está hecho. Son cambios de código que no me corresponde hacer. Cada fila dice archivo, línea, qué cambiar y si depende de una decisión mía.
+**Regla:** son cambios de código que no me corresponde hacer. La sección «Actualización del 30 de noviembre» dice qué ya se hizo. Son cambios de código que no me corresponde hacer. Cada fila dice archivo, línea, qué cambiar y si depende de una decisión mía.
+
+## Actualización del 30 de noviembre de 2026
+
+Comprobé cada fila contra `master` (commit `814bd2e`). Las tablas de abajo conservan el texto del 13 de noviembre.
+
+### Hecho
+
+| # | Qué | Evidencia |
+| ---: | --- | --- |
+| 6 | Año del pie calculado | `Footer.tsx` (PR 51) |
+| 7 | `href="#"` quitado | PR 51 |
+| 8 | Error de correo en español | `src/lib/resend.ts:22` (PR 51) |
+| 10 | La IA usa el vocabulario del glosario y «en línea» | `src/lib/descripciones-ia/prompt.ts:92` |
+| 11 | El mensaje de invitación ya no tiene «U.V.A,» | Sin coincidencias en `src/` |
+| 12 | `Proximamente.tsx` eliminado | El archivo ya no existe |
+| 14 | Tabla de consentimientos | `supabase/sql/140_consentimientos.sql` |
+| 15 | Tres casillas separadas: términos, datos personales y mayoría de edad | `src/lib/legal/consentimiento.ts:6`, `RegistroForm.tsx` |
+| 16 | Aceptación para quien entra con Google | Aviso bajo el botón y registro en `src/app/auth/callback/route.ts` |
+| 17 | Aviso de cookies, apagado mientras no haya ID de analítica | `src/components/analitica/` (PR 54) |
+| 22 | Nodo `Organization` con `sameAs` (YouTube, Instagram y TikTok). Falta Spotify, que depende de mí. | `src/lib/seo/organizacion.ts` (PR 47 y 50) |
+| 23 | Imagen social y logo, provisionales | `public/og-uva.png`, `public/logo-uva.png` |
+| 24 | `noindex` en login, clase y examen | PR 47 |
+| 25 | Escuelas como páginas propias. «Sobre nosotros» sin comprobar. | PR 58 |
+| 26 | GA4 y Clarity instalados y apagados | PR 54, `docs/seo/09-analitica.md` |
+| 27 | Plan del dominio y de Cloudflare | `docs/ops/etapas-dominio-uvarq.md` y `migracion-dns-cloudflare.md`. No comprobé si se reescribió `cloudflare.md`. |
+
+### Sigue abierto
+
+| # | Qué | Estado |
+| ---: | --- | --- |
+| 1 | Enlaces del registro a `/legal/...` | Parcial: los nombres cambiaron, los enlaces siguen yendo a `/soporte?tema=...` |
+| 2, 3, 4, 5 | Correcciones de texto de severidad alta (H03, H02 y H15, H11 y H14, H39) | Sin aplicar. Esperan mi aprobación. Detalle en `docs/textos/01-hallazgos.md`. |
+| 9, 18, 19, 28 | Vocabulario del panel admin, métricas de Mux, plazos de retención y comentarios viejos de `src/lib/seo/` | Sin comprobar |
+| 13 | Correos de pago | Sin cambio: no se envían mientras el cobro esté apagado |
+| 20 | Registro de solicitudes de los titulares | Es mío |
+| 21 | Redirecciones de la web actual | **No toca todavía.** `www.uvarq.com` sigue sirviendo la web actual: `/login`, `/catalogo` y `/api/health` responden 404. |
+| 29, 30 | Pruebas de usabilidad | Las fechas (16 al 18 de noviembre) ya pasaron. Ver `docs/informe-avance-aleck.md`. |
 
 ## 1. Textos de la interfaz (Fase 8)
 

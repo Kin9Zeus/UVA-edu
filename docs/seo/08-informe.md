@@ -2,6 +2,10 @@
 
 **Fase 14, SEO y GEO, 13 de noviembre de 2026, Aleck Martínez**
 
+## Actualización del 30 de noviembre de 2026
+
+El estado vigente de la Fase 14 está en `10-avance-fase-14.md`. Este documento es el análisis del 13 de noviembre. El plan del dominio (`docs/ops/etapas-dominio-uvarq.md`) fija que la plataforma ocupe `www.uvarq.com`, así que la decisión de host canónico queda con `www`. Las redirecciones de la web actual siguen sin ejecutarse: el lanzamiento no ha ocurrido y `www.uvarq.com` todavía sirve la web actual.
+
 ## Cómo leer el estado
 
 Medí cada tarea contra lo que se pedía entregar, no contra la «definición de terminado» escrita en Notion: **no tengo esos textos (SIN DATO)**. Pégalos si quieres que contraste cada tarea con ellos.

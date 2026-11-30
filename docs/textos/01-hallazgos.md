@@ -27,6 +27,39 @@ El inventario completo está en [`00-inventario.csv`](00-inventario.csv): 4.325 
 
 Cada fila trae la columna **Aprobado** vacía. Escribe `sí` o `no`.
 
+## Estado al 30 de noviembre de 2026
+
+Volví a comprobar cada hallazgo contra `master` (commit `814bd2e`). La columna «Aprobado» no se tocó: sigue siendo mía.
+
+| Estado | Cantidad | Identificadores |
+| --- | ---: | --- |
+| Resuelto | 5 | H18, H22, H24, H25, H28 |
+| Parcial | 1 | H01 |
+| Sin comprobar | 1 | H29 |
+| Sin cambio | 32 | Todos los demás, incluidos H02, H03, H11, H14, H15 y H39 |
+
+- **H18, nombre de marca:** el código ya dice «UVA» en 184 lugares y «U.V.A.» en ninguno. «Unidad Vectorial de Arquitectura» queda en 3. Falta mi confirmación del nombre oficial.
+- **H22:** el mensaje de invitación ya no tiene «U.V.A,».
+- **H24:** el pie calcula el año (`Footer.tsx`).
+- **H25:** ya no hay ningún `href="#"`.
+- **H28:** `src/lib/resend.ts:22` devuelve un mensaje propio: «No pudimos enviar el correo. Intenta de nuevo.»
+- **H01, parcial:** los nombres de las casillas cambiaron a «Términos y condiciones» y «Política de tratamiento de datos» (`RegistroForm.tsx:196,200`), pero los enlaces siguen yendo a `/soporte?tema=terminos` y `/soporte?tema=privacidad` (también en `AuthFlow.tsx:408,412`). Falta comprobar que los nombres coincidan con los de `src/lib/legal/slugs.ts`.
+- **H37:** la plantilla del recibo ahora la usa `src/lib/resend.ts:177`, pero el cobro sigue apagado, así que no cambia nada para el estudiante.
+
+**Los siete de severidad alta siguen abiertos.** Dónde están hoy:
+
+| ID | Dónde sigue |
+| --- | --- |
+| H01 | Parcial, ver arriba |
+| H02 | `src/actions/codigos-invitacion/canjear.ts:43` |
+| H03 | `BottomTabBar.tsx:19`, `dashboard/Sidebar.tsx:61`, `EstadoAccesoCard.tsx:63`, `src/lib/soporte.tsx:66` |
+| H11 | `EliminarCuentaCard.tsx:80` |
+| H14 | `ReportarComunidadDialog.tsx:83,100` |
+| H15 | `src/actions/comunidad/crear.ts:123,215` |
+| H39 | `ExamenCta.tsx:37` |
+
+Un dato bueno: el mensaje que usa la IA para generar descripciones (`src/lib/descripciones-ia/prompt.ts:92`) ya trae el vocabulario del glosario («clase», «instructor», «en línea»).
+
 ## Lo que ya estaba corregido y sigue bien
 
 Comprobé cada punto que me pediste verificar:

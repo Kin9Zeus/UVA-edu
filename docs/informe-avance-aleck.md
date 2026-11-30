@@ -1,5 +1,40 @@
 # Informe de avance de Aleck Martínez
 
+## Actualización del 30 de noviembre de 2026
+
+**Fecha efectiva:** lunes 30 de noviembre de 2026. Todo lo que está debajo de este bloque es la foto del 13 de noviembre.
+
+### Qué cambió desde el 13 (verificado en `master`, commit `814bd2e`)
+
+- **Mis PR:** el 45 y el 46 se fusionaron el 13 de noviembre. Desde entonces el equipo fusionó, entre otros, los PR 49 al 72 (con algunos cerrados de por medio).
+- **Fase 14 (SEO y GEO), parte de código:** hecha por el equipo (metadatos, datos estructurados, historial de slugs, `robots.txt`, sitemap, contenido para rastreadores, pruebas en CI y analítica apagada). El estado detallado está en `docs/seo/10-avance-fase-14.md`.
+- **Legal:** las aceptaciones ya se guardan (tabla, tres casillas, Google). Los textos legales viven en el código y **siguen sin cargarse**: `src/content/legal/` solo tiene el índice.
+- **Marca:** el código ya usa «UVA» (184 veces, ninguna «U.V.A.»). Falta mi confirmación.
+- **Dominio:** hay un plan por etapas (`docs/ops/etapas-dominio-uvarq.md`). Hoy `www.uvarq.com` **sigue sirviendo la web actual**: `/login`, `/catalogo` y `/api/health` responden 404. `beta.uvarq.com` está protegida. **La plataforma no ha lanzado.**
+- **Textos (Fase 8):** de los 39 hallazgos, 5 se resolvieron solos y 1 está parcial. **Ninguno de los 7 de severidad alta está aplicado.** Detalle en `docs/textos/01-hallazgos.md`.
+
+### Tareas al 30 de noviembre
+
+| Tarea | Situación |
+| --- | --- |
+| 1. Palabras clave y GEO (vencía el 13) | Vencida. Sigue pendiente de mí: datos de Keyword Planner y las 25 preguntas a los asistentes. |
+| 2. Textos y reglas de voz (vencía el 7 de octubre) | Vencida. Esperan mi aprobación de los hallazgos. |
+| 3. Pruebas de usabilidad (16 al 18 de noviembre) | Las fechas pasaron y `docs/usabilidad/datos/` está vacía. **No sé si se hicieron.** Si se hicieron, pasa tus notas y empiezo la Parte B. |
+| 4. Identidad de marca (vencía el 20 de noviembre) | Vencida. Falta decidir el nombre oficial y responder las preguntas de Google Business Profile. |
+| 5. Textos legales | Vencida. Falta exportar el documento oficial, los datos de la empresa y la aprobación del abogado y del CEO. |
+| 6. Carga del catálogo | Confirma si sigue abierta. |
+| 7. Google Search Console (inicia el 26 de noviembre) | **Activa pero BLOQUEADA:** depende de que la plataforma esté en `www.uvarq.com`. No se inició. |
+| 8. Bing e IndexNow (inicia el 27 de noviembre) | **Activa pero BLOQUEADA** por lo mismo. No se inició. |
+| 9, 10, 11, 12 | Futuras (14 de diciembre, 4 de enero y 7 de diciembre). No se tocaron. |
+
+### Repositorios locales
+
+- `uva_edu`: al día con `origin/master`. Borré dos ramas locales viejas, ya fusionadas.
+- `UVA-Bots`: al día con su remoto. Tiene un cambio sin commitear en `.gitignore` que es tuyo; no lo toqué.
+- `UVAWebDL` (la web actual): **diverge.** Tiene 8 commits locales de hoy sin subir y el remoto tiene 7 que no están aquí. Se unen sin conflictos, pero hay una sesión corriendo ahora mismo en esa carpeta, así que no lo toqué. Subir cambios ahí puede redesplegar la web en vivo.
+
+---
+
 ## 1. Fecha efectiva
 
 **Viernes 13 de noviembre de 2026** (la que devolvió `date`). Coincide con la fecha de corte del archivo de tareas, así que el calendario no se recalculó.

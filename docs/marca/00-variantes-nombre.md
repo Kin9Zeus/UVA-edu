@@ -4,6 +4,10 @@
 **Fecha:** 13 de noviembre de 2026
 **Estado:** diagnóstico y opciones listos. **La decisión del nombre sigue abierta** y es mía. Lo que depende de ella queda marcado `BLOQUEADO`.
 
+## Actualización del 30 de noviembre de 2026
+
+El código ya usa «UVA»: 184 apariciones, ninguna «U.V.A.», y «Unidad Vectorial de Arquitectura» en 3. La constante `MARCA` vale «UVA» (`src/lib/seo/metadata.ts:48`). Es, en la práctica, la opción A. **Falta mi confirmación como nombre oficial.** La tabla de 231 variantes de `00-variantes-nombre.csv` es la foto del 13 de noviembre y ya no refleja el código.
+
 ## Qué encontré
 
 En `src/` hay **231 apariciones** de la marca en cuatro formas (sin contar pruebas automáticas). La tabla completa, con archivo, línea, variante y superficie, está en [`00-variantes-nombre.csv`](00-variantes-nombre.csv). Se abre en Excel o Google Sheets.
